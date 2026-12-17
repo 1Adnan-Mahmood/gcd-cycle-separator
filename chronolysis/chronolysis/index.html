@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Chronolysis · GCD cycle analytics</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23ffffff%22/%3E%3Cg%20transform%3D%22translate%289%206%29%20scale%280.92%29%22%3E%3Cpath%20d%3D%22M0%202%20L0%2046%20L50%2046%22%20fill%3D%22none%22%20stroke%3D%22%23445873%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22/%3E%3Cg%20stroke%3D%22%23445873%22%20stroke-width%3D%221.1%22%20stroke-linecap%3D%22round%22%3E%3Cline%20x1%3D%220%22%20y1%3D%2238%22%20x2%3D%22-2.6%22%20y2%3D%2238%22/%3E%3Cline%20x1%3D%220%22%20y1%3D%2230%22%20x2%3D%22-2.6%22%20y2%3D%2230%22/%3E%3Cline%20x1%3D%220%22%20y1%3D%2222%22%20x2%3D%22-2.6%22%20y2%3D%2222%22/%3E%3Cline%20x1%3D%220%22%20y1%3D%2214%22%20x2%3D%22-2.6%22%20y2%3D%2214%22/%3E%3Cline%20x1%3D%220%22%20y1%3D%226%22%20x2%3D%22-2.6%22%20y2%3D%226%22/%3E%3Cline%20x1%3D%228%22%20y1%3D%2246%22%20x2%3D%228%22%20y2%3D%2248.6%22/%3E%3Cline%20x1%3D%2216%22%20y1%3D%2246%22%20x2%3D%2216%22%20y2%3D%2248.6%22/%3E%3Cline%20x1%3D%2224%22%20y1%3D%2246%22%20x2%3D%2224%22%20y2%3D%2248.6%22/%3E%3Cline%20x1%3D%2232%22%20y1%3D%2246%22%20x2%3D%2232%22%20y2%3D%2248.6%22/%3E%3Cline%20x1%3D%2240%22%20y1%3D%2246%22%20x2%3D%2240%22%20y2%3D%2248.6%22/%3E%3Cline%20x1%3D%2248%22%20y1%3D%2246%22%20x2%3D%2248%22%20y2%3D%2248.6%22/%3E%3C/g%3E%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2042%20L4%2034%20C7%2025%2013%2016%2022%2011.5%20L22%2016%20C29%2018%2035%2022%2038.5%2027.5%20C41%2031.5%2042.5%2037%2044%2042%22%20stroke%3D%22%230F6E56%22%20stroke-width%3D%224%22/%3E%3Cpath%20d%3D%22M4%2042%20L4%2032%20C7%2025%2011%2019.5%2017%2016.5%20L17%2022.5%20C22%2024%2026.5%2027%2029%2031%20C31%2034.5%2032%2038%2033%2042%22%20stroke%3D%22%23185FA5%22%20stroke-width%3D%223.6%22/%3E%3Cpath%20d%3D%22M4%2042%20L4%2030%20C6.5%2025.5%209%2023%2012.5%2021.5%20L12.5%2028.5%20C16%2030%2018.5%2033%2020%2036%20C21%2038.5%2021.6%2040.5%2022%2042%22%20stroke%3D%22%23D85A30%22%20stroke-width%3D%223.3%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
+  <meta name="description" content="Separate galvanostatic charge–discharge (GCD) data from Ivium and other potentiostats into cycles, overlay them, and compute capacity, efficiency, energy and power, in your browser.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;800&family=Space+Grotesk:wght@500&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="core.js"></script>
+  <script defer src="worker.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Chronolysis, GCD cycle analytics">
+      <svg class="brand-mark" viewBox="-6 0 58 54" aria-hidden="true"><path d="M0 2 L0 46 L50 46" fill="none" stroke="#6e8098" stroke-width="1.3" stroke-linecap="round"/><g stroke="#6e8098" stroke-width="1.1" stroke-linecap="round"><line x1="0" y1="38" x2="-2.6" y2="38"/><line x1="0" y1="30" x2="-2.6" y2="30"/><line x1="0" y1="22" x2="-2.6" y2="22"/><line x1="0" y1="14" x2="-2.6" y2="14"/><line x1="0" y1="6" x2="-2.6" y2="6"/><line x1="8" y1="46" x2="8" y2="48.6"/><line x1="16" y1="46" x2="16" y2="48.6"/><line x1="24" y1="46" x2="24" y2="48.6"/><line x1="32" y1="46" x2="32" y2="48.6"/><line x1="40" y1="46" x2="40" y2="48.6"/><line x1="48" y1="46" x2="48" y2="48.6"/></g><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 42 L4 34 C7 25 13 16 22 11.5 L22 16 C29 18 35 22 38.5 27.5 C41 31.5 42.5 37 44 42" stroke="#0F6E56" stroke-width="3.2"/><path d="M4 42 L4 32 C7 25 11 19.5 17 16.5 L17 22.5 C22 24 26.5 27 29 31 C31 34.5 32 38 33 42" stroke="#185FA5" stroke-width="2.9"/><path d="M4 42 L4 30 C6.5 25.5 9 23 12.5 21.5 L12.5 28.5 C16 30 18.5 33 20 36 C21 38.5 21.6 40.5 22 42" stroke="#D85A30" stroke-width="2.7"/></g></svg>
+      <span class="wordmark">chrono<b>lysis</b></span><small>GCD cycle analytics</small>
+    </a>
+    <nav class="jump" id="jump" hidden aria-label="Sections">
+      <a href="#secTable" data-v="results">Table</a><a href="#stability" data-v="results">Stability</a><a href="#secRun" data-v="raw">Run</a><a href="#inspector" data-v="raw">Cycle</a><a href="#secTrends" data-v="results">Trends</a><a href="#secOverlay" data-v="both">Overlay</a><a href="#exportCard" data-v="raw">Export</a>
+    </nav>
+    <span class="visit-slot" id="visitSlot"></span>
+    <span class="local-badge" title="Files are read by your browser and never uploaded">● Runs locally</span>
+  </header>
+
+  <div class="layout">
+    <!-- ───────────── Setup ───────────── -->
+    <aside class="setup" aria-label="Setup">
+      <section class="card step" id="stepLoad">
+        <h2><span class="num">1</span> Load data <button class="info" type="button" data-info="load" aria-label="How loading works">i</button></h2>
+        <label class="drop" id="drop">
+          <input id="file" type="file" accept=".csv,.tsv,.txt,.idf,.dat,text/plain,text/csv">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0-4.5 4.5M12 4l4.5 4.5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <strong>Drop a file or click to browse</strong>
+          <span>Ivium .idf / .txt, or any CSV</span>
+        </label>
+        <div class="row-buttons">
+          <button id="demo" class="ghost" type="button">Try sample</button>
+          <button id="pasteToggle" class="ghost" type="button" aria-expanded="false">Paste table</button>
+        </div>
+        <div id="pasteBox" class="stack-gap" hidden>
+          <textarea id="paste" placeholder="Time /s	I /mA	E /V&#10;0.200	7.341	0.373&#10;0.400	7.347	0.403" aria-label="Pasted measurements"></textarea>
+          <button id="loadPaste" class="secondary" type="button">Load pasted data</button>
+        </div>
+        <div id="fileInfo" class="file-info" hidden></div>
+        <details class="mini">
+          <summary>File options</summary>
+          <label>Column separator
+            <select id="delimiter">
+              <option value="auto">Detect automatically</option>
+              <option value="tab">Tab</option>
+              <option value="space">Spaces</option>
+              <option value=",">Comma</option>
+              <option value=";">Semicolon</option>
+            </select>
+          </label>
+        </details>
+      </section>
+
+      <section class="card step locked" id="stepColumns">
+        <h2><span class="num">2</span> Data &amp; reference <button class="info" type="button" data-info="columns" aria-label="How columns and units are detected">i</button></h2>
+        <div class="detected" id="detected"><span class="muted">Load a file to detect the columns.</span></div>
+        <details class="mini" id="colsChange">
+          <summary>Change columns</summary>
+          <label>Time <select id="time" disabled></select></label>
+          <label>Potential <select id="voltage" disabled></select></label>
+          <label>Current <select id="current" disabled></select></label>
+        </details>
+        <div class="sub-head">Units <span class="muted" id="unitsSummary">detected from headers</span></div>
+        <div class="three">
+          <label>Time <select id="uTime"><option value="1">s</option><option value="0.001">ms</option><option value="60">min</option><option value="3600">h</option></select></label>
+          <label>Current <select id="uCurrent"><option value="1">A</option><option value="0.001">mA</option><option value="0.000001">µA</option><option value="1e-9">nA</option></select></label>
+          <label>Potential <select id="uPotential"><option value="1">V</option><option value="0.001">mV</option></select></label>
+        </div>
+        <div class="sub-head">Reference electrode <span class="muted" id="refSummary"></span></div>
+        <select id="refElectrode" aria-label="Reference electrode">
+          <option value="0.197" selected>Ag/AgCl (sat. KCl)</option>
+          <option value="0.205">Ag/AgCl (3.5 M KCl)</option>
+          <option value="0.210">Ag/AgCl (3 M KCl)</option>
+          <option value="0.235">Ag/AgCl (1 M KCl)</option>
+          <option value="0.241">SCE (sat. KCl)</option>
+          <option value="0.098">Hg/HgO (KOH)</option>
+          <option value="0">SHE / NHE</option>
+          <option value="custom">Other (enter value)</option>
+        </select>
+        <div class="pair">
+          <label><span>E<sub>ref</sub> vs SHE (V)</span><input id="refValue" type="number" step="any" value="0.197"></label>
+          <label>Show potentials
+            <select id="refTarget"><option value="measured">vs reference</option><option value="she">vs SHE</option><option value="rhe">vs RHE</option></select>
+          </label>
+        </div>
+        <label id="phLabel" hidden>Electrolyte pH <input id="refPH" type="number" step="any" value="14"></label>
+        <details class="mini" id="detectBox">
+          <summary>Cycle detection: <b id="cycleDetected">–</b></summary>
+          <label>Expected cycles <span class="unit">(check only)</span> <input id="expected" type="number" min="1" step="1" placeholder="e.g. 10000"></label>
+          <div id="potentialOptions" class="stack-gap" hidden>
+            <div class="pair">
+              <label>Window min <input id="windowMin" type="number" step="any" placeholder="e.g. 0"></label>
+              <label>Window max <input id="windowMax" type="number" step="any" placeholder="e.g. 1"></label>
+            </div>
+            <label>Tolerance <input id="eStep" type="number" min="0" step="any" placeholder="1% of window"></label>
+            <p class="hint">Window limits apply only without a current column.</p>
+          </div>
+        </details>
+      </section>
+
+      <section class="card step locked" id="stepMass">
+        <h2><span class="num">3</span> Calculation <button class="info" type="button" data-info="electrode" aria-label="How Cs, energy and power are calculated">i</button></h2>
+        <label>Cell assembly
+          <select id="cellType"><option value="three">3-electrode (working electrode only)</option><option value="device">2-electrode symmetric device (Cs × 4)</option></select>
+        </label>
+        <label><span>Cs method <button class="info" type="button" data-info="csmethod" aria-label="Which Cs method to choose">i</button></span>
+          <select id="csMethod"><option value="area">Area under discharge curve (Eq. 7)</option><option value="linear">Straight line, I·Δt / ΔV</option></select>
+        </label>
+        <p class="advice" id="csHint" hidden></p>
+        <label>Potential window ΔV
+          <select id="dvBasis"><option value="afterIR">Discharge window, after IR drop</option><option value="full">Full window, incl. IR drop</option></select>
+        </label>
+        <div class="pair">
+          <label><span>Active mass <span class="opt">optional</span></span>
+            <span class="mass-row"><input id="mass" type="number" min="0" step="any" placeholder="e.g. 2.5" aria-label="Active mass"><select id="massUnit" aria-label="Mass unit"><option value="1e-6">µg</option><option value="0.001" selected>mg</option><option value="1">g</option></select></span>
+          </label>
+          <label><span>Electrode area</span>
+            <span class="mass-row"><input id="area" type="number" min="0" step="any" value="1" placeholder="1" aria-label="Electrode area"><select id="areaUnit" aria-label="Area unit"><option value="1" selected>cm²</option><option value="0.01">mm²</option></select></span>
+          </label>
+        </div>
+        <p class="hint" id="normNote"></p>
+        <span id="eqSummary" hidden></span>
+      </section>
+    </aside>
+
+    <!-- ───────────── Workspace ───────────── -->
+    <main class="workspace" id="main">
+      <div id="status" class="status" role="status" aria-live="polite" hidden></div>
+
+      <section id="emptyState" class="empty">
+        <div class="hero-logo">
+          <svg class="logo-anim" viewBox="-6 0 58 54" role="img" aria-label="Chronolysis logo: three GCD cycles being traced"><path d="M0 2 L0 46 L50 46" fill="none" stroke="#8a9bb0" stroke-width="1.3" stroke-linecap="round"/><g stroke="#8a9bb0" stroke-width="1.1" stroke-linecap="round"><line x1="0" y1="38" x2="-2.6" y2="38"/><line x1="0" y1="30" x2="-2.6" y2="30"/><line x1="0" y1="22" x2="-2.6" y2="22"/><line x1="0" y1="14" x2="-2.6" y2="14"/><line x1="0" y1="6" x2="-2.6" y2="6"/><line x1="8" y1="46" x2="8" y2="48.6"/><line x1="16" y1="46" x2="16" y2="48.6"/><line x1="24" y1="46" x2="24" y2="48.6"/><line x1="32" y1="46" x2="32" y2="48.6"/><line x1="40" y1="46" x2="40" y2="48.6"/><line x1="48" y1="46" x2="48" y2="48.6"/></g><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path id="logo-c1" class="trace" d="M4 42 L4 34 C7 25 13 16 22 11.5 L22 16 C29 18 35 22 38.5 27.5 C41 31.5 42.5 37 44 42" stroke="#0F6E56" stroke-width="2.6" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"><animate attributeName="stroke-dashoffset" values="100;0;0;100" keyTimes="0;0.55;0.85;1" dur="6s" repeatCount="indefinite"/></path><path id="logo-c2" class="trace" d="M4 42 L4 32 C7 25 11 19.5 17 16.5 L17 22.5 C22 24 26.5 27 29 31 C31 34.5 32 38 33 42" stroke="#185FA5" stroke-width="2.3" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"><animate attributeName="stroke-dashoffset" values="100;100;0;0;100" keyTimes="0;0.12;0.6;0.85;1" dur="6s" repeatCount="indefinite"/></path><path id="logo-c3" class="trace" d="M4 42 L4 30 C6.5 25.5 9 23 12.5 21.5 L12.5 28.5 C16 30 18.5 33 20 36 C21 38.5 21.6 40.5 22 42" stroke="#D85A30" stroke-width="2.1" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"><animate attributeName="stroke-dashoffset" values="100;100;0;0;100" keyTimes="0;0.24;0.65;0.85;1" dur="6s" repeatCount="indefinite"/></path></g><circle class="reader" r="2.2" fill="#0F6E56"><animateMotion dur="6s" repeatCount="indefinite" keyPoints="0;1;1;1" keyTimes="0;0.55;0.85;1" calcMode="linear"><mpath href="#logo-c1"/></animateMotion><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.55;0.6;1" dur="6s" repeatCount="indefinite"/></circle><circle class="reader" r="2" fill="#185FA5"><animateMotion dur="6s" repeatCount="indefinite" keyPoints="0;0;1;1;1" keyTimes="0;0.12;0.6;0.85;1" calcMode="linear"><mpath href="#logo-c2"/></animateMotion><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.12;0.6;0.65;1" dur="6s" repeatCount="indefinite"/></circle><circle class="reader" r="2" fill="#D85A30"><animateMotion dur="6s" repeatCount="indefinite" keyPoints="0;0;1;1;1" keyTimes="0;0.24;0.65;0.85;1" calcMode="linear"><mpath href="#logo-c3"/></animateMotion><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.24;0.65;0.7;1" dur="6s" repeatCount="indefinite"/></circle></svg>
+          <div class="hero-word">chrono<b>lysis</b></div>
+          <div class="hero-bars" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="hero-tag">GCD CYCLE ANALYTICS</div>
+        </div>
+        <h1>Split, compare and evaluate GCD cycles</h1>
+        <p>Load a charge–discharge run from Ivium or any potentiostat. Every cycle is separated, ready to overlay, measure and copy into Excel or Origin.</p>
+        <ol class="how">
+          <li><b>Load</b> an .idf, a text export or a pasted Result-data table.</li>
+          <li><b>Check</b> the columns. Add the electrode mass for specific values.</li>
+          <li><b>Explore</b> single cycles, overlays and stability, then export.</li>
+        </ol>
+      </section>
+
+      <div id="results" hidden>
+        <section class="card chooser" id="viewChooser" hidden>
+          <h2>What do you need from this file?</h2>
+          <div class="choices">
+            <button type="button" class="choice" data-view="results"><b>Results per cycle</b><span>Cs, capacity, efficiency, IR drop, ESR, energy and power for each cycle, ready to copy.</span></button>
+            <button type="button" class="choice" data-view="raw"><b>Raw data, separated</b><span>Time, current and potential for each cycle in its own columns, plus charts and overlays.</span></button>
+          </div>
+          <p class="hint">You can switch at any time with the tabs at the top.</p>
+        </section>
+        <div class="viewbar" id="viewBar" hidden role="tablist" aria-label="View">
+          <button type="button" role="tab" data-view="results">Results per cycle</button>
+          <button type="button" role="tab" data-view="raw">Raw data</button>
+        </div>
+        <section class="kpis" id="kpis" data-v="results" aria-label="Key results"></section>
+
+        <section class="card" id="secRun" data-v="raw">
+          <div class="card-head">
+            <h2>Full run <button class="info" type="button" data-info="overview" aria-label="About this chart">i</button></h2>
+            <div class="range" data-chart="run"><span>Cycles</span><input type="number" min="1" step="1" class="rFrom" aria-label="First cycle shown"><span>–</span><input type="number" min="1" step="1" class="rTo" aria-label="Last cycle shown"><button type="button" class="chip rAll">All</button></div>
+          </div>
+          <div class="chart-box"><canvas id="overview" height="220" aria-label="Potential versus time for the whole run"></canvas></div>
+          <div class="under-chart"><div class="legend"><span><i class="c"></i>Charge</span><span><i class="d"></i>Discharge</span><span><i class="b"></i>Boundary</span><span><i class="s"></i>Selected</span></div><span class="hint" id="overviewNote"></span></div>
+        </section>
+
+        <section class="card" id="inspector" data-v="raw">
+          <div class="card-head">
+            <h2>Cycle <button class="info" type="button" data-info="inspector" aria-label="What the cycle values mean">i</button></h2>
+            <div class="nav">
+              <button id="prevCycle" class="icon" type="button" aria-label="Previous cycle">‹</button>
+              <input id="cycleInput" type="number" min="1" step="1" value="1" aria-label="Cycle number">
+              <span id="cycleOf" class="muted">of 0</span>
+              <button id="nextCycle" class="icon" type="button" aria-label="Next cycle">›</button>
+            </div>
+          </div>
+          <div class="chart-box"><canvas id="cycleChart" height="260" aria-label="Potential versus time for the selected cycle"></canvas></div>
+          <div class="keyvals" id="cycleMetrics"></div>
+        </section>
+
+        <section class="card" id="secTable" data-v="results">
+          <div class="card-head">
+            <h2>Results per cycle <button class="info" type="button" data-info="results" aria-label="What each column means">i</button></h2>
+            <div class="row-buttons">
+              <button id="copySummary" class="primary" type="button">Copy table</button>
+              <button id="downloadSummary" class="ghost" type="button">Download CSV</button>
+            </div>
+          </div>
+          <p class="hint table-lead">One row per cycle, one column per quantity: paste straight into Origin or Excel and plot any column against <b>Cycle</b>. Click a row to open that cycle.</p>
+          <div class="scope-row">
+            <div class="segmented small" id="resultScope" role="radiogroup" aria-label="Which cycles">
+              <button type="button" role="radio" data-scope="all" aria-checked="true">All cycles</button>
+              <button type="button" role="radio" data-scope="one" aria-checked="false">One cycle</button>
+              <button type="button" role="radio" data-scope="range" aria-checked="false">Range</button>
+              <button type="button" role="radio" data-scope="list" aria-checked="false">List</button>
+            </div>
+            <label class="inline" data-scope-for="one">Cycle <input id="scopeOne" type="number" min="1" step="1" value="1"></label>
+            <label class="inline" data-scope-for="range">From <input id="scopeFrom" type="number" min="1" step="1" value="1"> to <input id="scopeTo" type="number" min="1" step="1" value="10"></label>
+            <label class="inline grow" data-scope-for="list">Cycles <input id="scopeList" type="text" spellcheck="false" placeholder="1, 10, 100-110, last"></label>
+          </div>
+          <details class="mini cols-box" id="resultCols">
+            <summary>Columns: <span id="resultColsSummary">all</span></summary>
+            <div class="col-picks" id="resultColPicks"></div>
+            <div class="row-buttons compact"><button type="button" class="chip" id="colsAll">All</button><button type="button" class="chip" id="colsKey">Key stability set</button><button type="button" class="chip" id="colsNone">None</button></div>
+          </details>
+          <div class="table-wrap tall" id="resultsWrap"><table id="resultsTable"></table></div>
+          <div class="row-buttons"><button id="moreResults" class="ghost" type="button" hidden>Show more rows</button><span id="resultsNote" class="hint"></span></div>
+        </section>
+
+        <section class="card" id="secTrends" data-v="results">
+          <div class="card-head">
+            <h2>Key trends <button class="info" type="button" data-info="trends" aria-label="About these charts">i</button></h2>
+            <span class="hint">For the cycles selected above · click a chart to open it in Stability</span>
+          </div>
+          <div class="trend-grid" id="trendGrid"></div>
+        </section>
+
+        <section class="card" id="secOverlay" data-v="both">
+          <div class="card-head">
+            <h2>Overlay cycles <button class="info" type="button" data-info="overlay" aria-label="How overlays work">i</button></h2>
+            <div class="segmented small" id="overlayAxis" role="radiogroup" aria-label="X axis">
+              <button type="button" role="radio" data-x="time" aria-checked="true">vs time</button>
+              <button type="button" role="radio" data-x="capacity" aria-checked="false">vs capacity</button>
+            </div>
+          </div>
+          <div class="overlay-controls">
+            <label class="grow">Cycles
+              <input id="overlayList" type="text" spellcheck="false" autocomplete="off" placeholder="e.g. 1, 10, 100-110, last">
+            </label>
+            <div class="chips" id="overlayPresets">
+              <button type="button" class="chip" data-preset="first3">First 3</button>
+              <button type="button" class="chip" data-preset="firstlast">First &amp; last</button>
+              <button type="button" class="chip" data-preset="spread">10 evenly spaced</button>
+            </div>
+          </div>
+          <p class="field-note" id="overlayNote"></p>
+          <div class="chart-box"><canvas id="overlayChart" height="300" aria-label="Selected cycles overlaid"></canvas></div>
+          <div class="overlay-legend" id="overlayLegend"></div>
+          <div class="row-buttons end">
+            <button id="overlayCopy" class="secondary" type="button">Copy these cycles</button>
+            <button id="overlayDownload" class="ghost" type="button">Download CSV</button>
+          </div>
+        </section>
+
+        <section class="card" id="stability" data-v="results">
+          <div class="card-head">
+            <h2>Stability <button class="info" type="button" data-info="stability" aria-label="How stability is measured">i</button></h2>
+            <div class="head-tools">
+              <select id="metric" aria-label="Metric to plot"></select>
+              <div class="range" data-chart="stab"><span>Cycles</span><input type="number" min="1" step="1" class="rFrom" aria-label="First cycle shown"><span>–</span><input type="number" min="1" step="1" class="rTo" aria-label="Last cycle shown"><button type="button" class="chip rAll">All</button></div>
+            </div>
+          </div>
+          <div class="chart-box"><canvas id="stabilityChart" height="240" aria-label="Per-cycle metric"></canvas></div>
+          <p id="stabilityReadout" class="readout">Hover to read values · click to open a cycle</p>
+        </section>
+
+
+        <section class="card" id="exportCard" data-v="raw">
+          <div class="card-head"><h2>Export cycles <button class="info" type="button" data-info="export" aria-label="About exports">i</button></h2><span id="exportScope" class="tag"></span></div>
+          <div class="segmented" role="radiogroup" aria-label="What to export">
+            <button type="button" role="radio" data-mode="single" aria-checked="false">Selected cycle</button>
+            <button type="button" role="radio" data-mode="three" aria-checked="true">3 consecutive</button>
+            <button type="button" role="radio" data-mode="range" aria-checked="false">Range</button>
+            <button type="button" role="radio" data-mode="all" aria-checked="false">All</button>
+          </div>
+          <div class="export-options">
+            <label data-for="single three">Start at cycle <input id="exportStart" type="number" min="1" step="1" value="1"></label>
+            <label data-for="range">From <input id="rangeFrom" type="number" min="1" step="1" value="1"></label>
+            <label data-for="range">To <input id="rangeTo" type="number" min="1" step="1" value="10"></label>
+            <label data-for="all" id="groupLabel">Group <select id="groupSelect"></select></label>
+          </div>
+          <details class="mini cols-box feature" id="colsBox" open>
+            <summary>Columns per cycle: <span id="colsSummary"></span></summary>
+            <div class="checks" id="fieldChecks">
+              <label class="check"><input type="checkbox" value="t" checked> Time (as recorded)</label>
+              <label class="check"><input type="checkbox" value="t0"> Time from cycle start, t − t₀ <button class="info" type="button" data-info="t0" aria-label="How time from cycle start is made">i</button></label>
+              <label class="check"><input type="checkbox" value="i" checked> Current</label>
+              <label class="check"><input type="checkbox" value="v" checked> Potential (as recorded)</label>
+              <label class="check" id="vcCheck" hidden><input type="checkbox" value="vc"> Potential, converted (<span id="vcName">vs SHE</span>)</label>
+              <label class="check"><input type="checkbox" value="q"> Capacity (from 0 for charge and discharge)</label>
+            </div>
+          </details>
+          <p id="exportSummary" class="export-summary"></p>
+          <div class="row-buttons">
+            <button id="copyBtn" class="primary" type="button">Copy for Excel / Origin</button>
+            <button id="downloadBtn" class="secondary" type="button">Download CSV</button>
+          </div>
+          <p class="export-note" id="exportNote"></p>
+          <details class="preview-wrap" id="previewWrap">
+            <summary>Preview columns</summary>
+            <div class="preview-grid">
+              <div>
+                <div class="table-wrap"><table id="table"></table></div>
+                <div class="row-buttons"><button id="moreRows" class="ghost" type="button">Show more rows</button><span id="previewNote" class="hint"></span></div>
+              </div>
+            </div>
+          </details>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div id="copyFallback" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="fallbackTitle">
+    <div class="modal-body">
+      <h2 id="fallbackTitle">Copy manually</h2>
+      <p>Automatic copying was blocked. The text is selected; press <kbd>Ctrl</kbd>+<kbd>C</kbd> (or <kbd>⌘</kbd>+<kbd>C</kbd>).</p>
+      <textarea id="copyText" readonly aria-label="Copyable data"></textarea>
+      <div class="row-buttons"><button id="selectText" class="secondary" type="button">Select all</button><button id="closeFallback" class="primary" type="button">Done</button></div>
+    </div>
+  </div>
+  <div id="infoModal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="infoTitle">
+    <div class="modal-body info-body">
+      <div class="info-head"><h2 id="infoTitle"></h2><button id="closeInfo" class="icon" type="button" aria-label="Close">×</button></div>
+      <div id="infoContent" class="info-content"></div>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <div id="busy" class="busy" hidden><span class="spinner"></span><span id="busyText">Working…</span></div>
+
+  <footer>
+    <span><strong>Chronolysis</strong> · GCD cycle analytics · created by Adnan Mahmood · BS MME, Batch 2022–2026 · made for NMP</span>
+    <a href="https://adnan-mahmood.vercel.app/" target="_blank" rel="noopener noreferrer">Portfolio ↗</a>
+  </footer>
+  <!-- Visit counter (in the header) and 💡 Suggest button, served by CorroMap -->
+  <script src="https://pourbaix-predictor.vercel.app/widget.js" data-site="gcd-cycle" data-title="Chronolysis" data-target="#visitSlot" defer></script>
+</body>
+</html>
